@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style/index.css" />
+    <link rel="stylesheet" href="style/header.css" />
+    <link rel="stylesheet" href="style/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header>
+      <p><i class="fa-solid fa-clipboard"></i> Task Manager</p>
+    </header>
+    <main>
+      <!-- header part -->
+      <section class="header-part">
+        <h1>Your Tasks</h1>
+        <p>Stay organised. Keep it simple.</p>
+        <div class="header-part-task-status">
+          <div class="box">
+            <span><i class="fa-solid fa-circle circle-blue"></i></span>
+            <span>Total</span>
+            <span id="total">0</span>
+          </div>
+          <div class="box">
+            <span><i class="fa-solid fa-circle circle-green"></i></span>
+            <span>Completed</span>
+            <span id="completed">0</span>
+          </div>
+          <div class="box">
+            <span><i class="fa-solid fa-circle circle-red"></i></span>
+            <span>Pending</span>
+            <span id="pending">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- input  -->
+      <section class="form-section">
+        <form action="submit">
+          <input type="text" placeholder="What needs to be done?" />
+          <button type="submit">+ Add Task</button>
+        </form>
+      </section>
+
+      <!-- filter task -->
+      <section class="filter-section">
+        <div id="allFilter" class="btn filter-active">
+          <p>all</p>
+        </div>
+        <div id="pendingFilter" class="btn">
+          <p>Pending</p>
+        </div>
+        <div id="completedFilter" class="btn">
+          <p>Completed</p>
+        </div>
+      </section>
+
+      <!-- task section -->
+      <section id="taskDiv" class="task-section">
+        <div id="noTasks" class="no-task">No Tasks Found</div>
+      </section>
+    </main>
+    <script src="js/app.js"></script>
+  </body>
+</html>
