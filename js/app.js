@@ -10,7 +10,6 @@ const completedFilterBtn = document.querySelector("#completedFilter");
 const pendingFilterBtn = document.querySelector("#pendingFilter");
 let taskScreen = "all";
 
-
 allFilterBtn.addEventListener("click", () => {
   taskScreen = "all";
   allFilterBtn.classList.add("filter-active");
@@ -36,19 +35,22 @@ pendingFilterBtn.addEventListener("click", () => {
 //add task
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  const newTask = {
-    task: e.target[0].value,
-    isCompleted: false,
-    id: Date.now(),
-  };
 
-  let tasksData = JSON.parse(localStorage.getItem("TasksData")) || [];
+  if (e.target[0].value.trim()) {
+    const newTask = {
+      task: e.target[0].value,
+      isCompleted: false,
+      id: Date.now(),
+    };
 
-  let updatedData = [...tasksData, newTask];
+    let tasksData = JSON.parse(localStorage.getItem("TasksData")) || [];
 
-  localStorage.setItem("TasksData", JSON.stringify(updatedData));
-  e.target[0].value = "";
-  getTasksData();
+    let updatedData = [...tasksData, newTask];
+
+    localStorage.setItem("TasksData", JSON.stringify(updatedData));
+    e.target[0].value = "";
+    getTasksData();
+  }
 });
 
 function getNeededTaskDataAccToScreen(tasks) {
@@ -60,7 +62,6 @@ function getNeededTaskDataAccToScreen(tasks) {
     return tasks.filter((task) => !task.isCompleted);
   }
 }
-
 
 // get tasks
 const getTasksData = () => {
@@ -92,8 +93,6 @@ const getTasksData = () => {
     });
   }
 };
-
-
 
 taskDiv.addEventListener("click", (e) => {
   const deleteBtn = e.target.closest(".deleteTask");
